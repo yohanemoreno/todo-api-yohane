@@ -66,6 +66,6 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ## Reflexão final
 
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+- **O que aprendi:** aprendi a criar novos arquivos, mudar detalhes no código e acrescentar informações nele
+- **O que foi mais difícil:** O que achei mais difícil foi achar os meus erros para arrumar
+- **O que eu faria diferente:** teria prestado mais atenção
