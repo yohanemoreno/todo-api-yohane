@@ -9,7 +9,9 @@ const STATUS = ["a_fazer", "fazendo", "feita"];
 // As funcoes do service entram aqui.
 
 async function listarTarefas(filtros) {
-  const [linhas] = await db.query("SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = tarefas.id",);
+  const [linhas] = await db.query(
+  "SELECT * FROM tarefas"
+);
   let resultado = linhas;
   if (filtros.status) {
 resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
@@ -23,22 +25,22 @@ resultado = resultado.filter(
 }
 
 async function buscarTarefaPorId(id) {
-  const [linhas] = await db.query("SELECT tarefas.*, categorias.nome AS categoria FROM tarefas LEFT JOIN categorias ON tarefas.categoria_id = categorias.id WHERE tarefas.id = ?", [id]);
+  const [linhas] = await db.query("SELECT * FROM tarefas WHERE id = ?", [id]);
   return linhas[0];
 }
 
 async function criarTarefa(dados) {
 const [resultado] = await db.query(
-"INSERT INTO tarefas (titulo, prioridade, status, categoria_id) VALUES (?, ?, ?, ?)",
-[dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null],
+"INSERT INTO tarefas (titulo, prioridade, status) VALUES (?, ?, ?)",
+[dados.titulo, dados.prioridade, dados.status],
 );
 return await buscarTarefaPorId(resultado.insertId);
 }
 
 async function atualizarTarefa(id, dados) {
 const [resultado] = await db.query(
-"UPDATE tarefas SET titulo = ?, prioridade = ?, status = ?, categoria_id = ? WHERE id = ?",
-[dados.titulo, dados.prioridade, dados.status, dados.categoria_id ?? null, id],
+"UPDATE tarefas SET titulo = ?, prioridade = ?, status = ? WHERE id = ?",
+[dados.titulo, dados.prioridade, dados.status, id],
 );
 if (resultado.affectedRows === 0) return null;
 return await buscarTarefaPorId(id);
