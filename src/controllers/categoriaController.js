@@ -1,6 +1,6 @@
  const categoriaService = require("../services/categoriaService");
 
- async function listar(req, res) {
+async function listar(req, res) {
   const categorias = await categoriaService.listarCategorias(req.query);
   res.status(200).json(categorias);
 }
@@ -34,26 +34,19 @@ async function deletar(req, res) {
   res.status(204).send();
 }
 
-async function atualizarCategoria(id, dados) {
-const [resultado] = await db.query("UPDATE categorias SET nome = ? WHERE id = ?", [
-dados.nome,
-id,
-]);
-if (resultado.affectedRows === 0) return null;
-return await buscarCategoriaPorId(id);
-}
-
 async function atualizar(req, res) {
-  const { id } = req.params;
-  const { nome } = req.body;
-
-  const categoriaAtualizada = await atualizarCategoria(id, { nome });
-
-  if (!categoriaAtualizada) {
-    return res.status(404).json({ erro: "Categoria não encontrada" });
+  const erro = categoriaService.validarCategoria(req.body, true);
+  if (erro) {
+    return res.status(400).json({ erro });
   }
 
-  return res.status(200).json(categoriaAtualizada);
+  const categoria = await categoriaService.atualizarCategoria(req.params.id, req.body);
+
+  if (!categoria) {
+    return res.status(404).json({ erro: "Categoria nao encontrada" });
+  }
+
+  return res.status(200).json(categoria);
 }
 
 module.exports = {
