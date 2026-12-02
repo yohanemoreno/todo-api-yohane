@@ -15,6 +15,11 @@ res.status(409).json({ erro: "A categoria tem tarefas e nao pode ser apagada" })
 return;
 }
 
+if (err.type === "entity.parse.failed") {
+res.status(400).json({ erro: "O JSON enviado esta mal escrito" });
+return;
+}
+
   res.status(500).json({ erro: "Erro interno no servidor" });
 }
 
