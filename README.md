@@ -17,8 +17,18 @@ API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 _(Sprint 2: uma linha para cada rota da API)_
 
 | Método | Rota | O que faz | Status de sucesso |
-|---|---|---|:---:|
-| GET | /tarefas | _(preencher)_ | 200 |
+| GET | /tarefas/:id | Busca uma tarefa pelo id | 200 |
+| GET | /tarefas | Lista todas as tarefas | 200 |
+| POST | /tarefas | Cadastra uma tarefa | 201 |
+| PUT | /tarefas/:id | Substitui todos os dados de uma tarefa | 200 |
+| PATCH | /tarefas/:id | Altera so os campos enviados de uma tarefa | 200 |
+| DELETE | /tarefas/:id | Apaga uma tarefa | 204 |
+| GET | /categorias | Lista todas as categorias | 200 |
+| GET | /categorias/:id | Busca uma categoria pelo id | 200 |
+| POST | /categorias | Cadastra uma categoria | 201 |
+| PUSH | /categorias/:id | Altera o nome de uma catetgoria | 200 |
+| PATCH | /categorias/:id | Altera o nome de uma catetgoria | 200 |
+| DELETE | /categorias/:id | Apaga uma categoria (409 se ela tiver tarefas) | 204 |
 
 ## Diagrama de classes
 
@@ -34,11 +44,11 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 **Quadro no início:**
 
-![Quadro no início do Sprint 1](docs/sprint1-inicio.png)
+![Quadro no início do Sprint 1](gitprint1.inicio.png.png)
 
 **Quadro no fim:**
 
-![Quadro no fim do Sprint 1](docs/sprint1-fim.png)
+![Quadro no fim do Sprint 1](print1-fim.png.png)
 
 **Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Bônus: 2 de 5
 
@@ -46,13 +56,13 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 **Quadro no início:**
 
-![Quadro no início do Sprint 2](docs/sprint2-inicio.png)
+![Quadro no início do Sprint 2](sprint2-inicio.png.png)
 
 **Quadro no fim:**
 
-![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
+![Quadro no fim do Sprint 2](sprint2-fim.png.png)
 
-**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _ de 5
+**Placar do `npm run conferir`:** Sprint 1: 14 de 14 · Sprint 2: 8 de 8 · Bônus: _ de 5
 
 ## Reflexão final
 
